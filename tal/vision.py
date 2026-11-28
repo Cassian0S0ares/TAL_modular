@@ -1,5 +1,6 @@
 """Deterministic board facts for completed-game reports (standard chess)."""
 import chess
+from .tactics import move_tactics
 
 PIECES = dict(enumerate(('', 'peão', 'cavalo', 'bispo', 'torre', 'dama', 'rei')))
 
@@ -97,6 +98,7 @@ def vision_facts(row):
             'direitos_roque_apos': {side(c): [name for name, allowed in (
                 ('pequeno', after.has_kingside_castling_rights(c)),
                 ('grande', after.has_queenside_castling_rights(c))) if allowed] for c in (chess.WHITE, chess.BLACK)},
+            'tatica': move_tactics(board, after),
             'linha_melhor': line_facts(board, best_line, 3),
             'linha_resposta': line_facts(after, row.get('reply_line_san'), 3)}
 

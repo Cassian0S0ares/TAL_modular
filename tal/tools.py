@@ -5,6 +5,7 @@ from .analysis import open_engine, evaluate, pv_san, score_data
 from .vision import board_from_fen, describe_move, piece_name, side, evaluation
 
 from .tool_specs import MAX_LINE, SCHEMAS
+from .tactics import position_tactics
 
 
 def parse_line(board, line):
@@ -70,6 +71,8 @@ class ChessTools:
             if key in args and (not isinstance(args[key], str) or not 1 <= len(args[key]) <= 16):
                 raise ValueError('Movimento SAN inválido.')
         board, _ = parse_line((self.before if position == 'before' else self.after).copy(stack=False), args.get('line', []))
+        if name == 'get_tactics':
+            return position_tactics(board)
         if name == 'get_board':
             return {**state(board), 'pecas': {chess.square_name(s): p.symbol() for s, p in board.piece_map().items()},
                     'legenda': 'maiúsculas brancas, minúsculas pretas; P peão N cavalo B bispo R torre Q dama K rei'}

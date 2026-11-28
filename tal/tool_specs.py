@@ -18,6 +18,7 @@ SQUARE = {'type': 'string', 'pattern': '^[a-h][1-8]$'}
 MOVE = {'type': 'string', 'description': 'Movimento em notação SAN, ex. dxc4 ou O-O-O.'}
 TOOLS = [
     schema('get_board', 'Retorna peças, casas, FEN e estado do tabuleiro.'),
+    schema('get_tactics', 'Calcula lances legais, mates em um, cravadas absolutas e respostas legais a xeque; sem Stockfish.'),
     schema('inspect_square', 'Identifica a peça em uma casa.', {'square': SQUARE}, ('square',)),
     schema('get_legal_moves', 'Lista movimentos legais do lado que joga.'),
     schema('get_attackers', 'Lista ataques geométricos de ambas as cores a uma casa; não garante captura legal.', {'square': SQUARE}, ('square',)),

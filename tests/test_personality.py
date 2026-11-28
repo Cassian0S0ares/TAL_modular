@@ -55,3 +55,12 @@ class TestPersonality(unittest.TestCase):
         messages = client.complete.call_args.args[0]
         self.assertIn('IDENTIDADE PERMANENTE DO TAL', messages[0]['content'])
         self.assertIn('Pergunta: Perdi outra vez', messages[1]['content'])
+
+    def test_weak_match_filtered(self):
+        rows = retrieve_examples('Perdi de novo', load_examples())
+        self.assertEqual([row['id'] for row in rows], ['p01'])
+
+    def test_critical_and_fair_example(self):
+        prompt = build_system_prompt('REGRA TÉCNICA', 'Ganhei, então joguei bem?')
+        self.assertIn('não desmereça vitórias', prompt)
+        self.assertIn('reconheça isso', prompt)

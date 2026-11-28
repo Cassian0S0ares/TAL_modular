@@ -8,7 +8,7 @@
 
 Um treinador de xadrez com inteligência artificial local, que une a capacidade de cálculo do Stockfish à interpretação de linguagem natural e à investigação de posições reais.
 
-[![Version](https://img.shields.io/badge/version-1.5--dev-739552?style=for-the-badge)](#roadmap)
+[![Version](https://img.shields.io/badge/version-1.5.1--dev-739552?style=for-the-badge)](#roadmap)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Stockfish](https://img.shields.io/badge/Stockfish-UCI-739552?style=for-the-badge)](https://stockfishchess.org/)
 [![Local AI](https://img.shields.io/badge/AI-local-292929?style=for-the-badge)](https://github.com/ggml-org/llama.cpp)

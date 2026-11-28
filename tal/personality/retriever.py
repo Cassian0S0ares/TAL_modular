@@ -24,4 +24,8 @@ def retrieve_examples(question, examples, limit=2):
         if score:
             ranked.append((score, row['id'], row))
     ranked.sort(key=lambda item: (-item[0], item[1]))
-    return [row for _, _, row in ranked[:limit]]
+    # A weak word overlap should not compete with a clearly relevant example.
+    if not ranked:
+        return []
+    minimum = max(1, (ranked[0][0] + 1) // 2)
+    return [row for score, _, row in ranked if score >= minimum][:limit]

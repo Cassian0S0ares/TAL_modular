@@ -1,6 +1,6 @@
 <div align="center">
 
-# ♞ T A L
+# ♞ T A L  ·  M O D U L A R
 
 ### CHESS INTELLIGENCE
 
@@ -8,7 +8,7 @@
 
 Um treinador de xadrez com inteligência artificial local, que une a capacidade de cálculo do Stockfish à interpretação de linguagem natural e à investigação de posições reais.
 
-[![Version](https://img.shields.io/badge/version-1.3.1-739552?style=for-the-badge)](#roadmap)
+[![Version](https://img.shields.io/badge/version-1.4--dev-739552?style=for-the-badge)](#roadmap)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Stockfish](https://img.shields.io/badge/Stockfish-UCI-739552?style=for-the-badge)](https://stockfishchess.org/)
 [![Local AI](https://img.shields.io/badge/AI-local-292929?style=for-the-badge)](https://github.com/ggml-org/llama.cpp)
@@ -35,7 +35,7 @@ A proposta é ir além de mostrar a melhor jogada: ajudar o jogador a entender *
 | Avaliações, variantes e classificação dos lances | Reconstrução de posições por FEN | Verificação de legalidade com Python Chess |
 | Relatórios JSON para revisão e experimentos | Oito ferramentas de investigação | Contingência quando o modelo não consulta ferramentas |
 
-**Estado atual:** v1.3.1 experimental. A execução das ferramentas foi demonstrada com um LLM e Stockfish locais. A contingência está implementada, mas ainda requer validação de ponta a ponta. O TAL ainda não verifica semanticamente todas as afirmações da resposta final.
+**Estado atual:** v1.4 em desenvolvimento, com adaptadores iniciais para llama.cpp e APIs compatíveis com Chat Completions. Veja [Provider System](docs/TAL-v1.4-PROVIDERS.md). A base v1.3.1 continua experimental. A execução das ferramentas foi demonstrada com um LLM e Stockfish locais. A contingência está implementada, mas ainda requer validação de ponta a ponta. O TAL ainda não verifica semanticamente todas as afirmações da resposta final.
 
 ## Arquitetura
 
@@ -118,7 +118,7 @@ Esses números vêm dos resultados estruturados de uma consulta ao Stockfish. A 
 ### 1. Obter o projeto
 
 ```bash
-git clone --branch feature/tool-calling https://github.com/Cassian0S0ares/TAL.git
+git clone --branch feature/modular-core https://github.com/Cassian0S0ares/TAL_modular.git
 cd TAL
 ```
 
@@ -319,11 +319,14 @@ O Vision reconstrói posições a partir de FEN; o histórico de repetição nã
 | v1.2 | TAL Vision | ✅ Implementado |
 | v1.3 | Tool Calling | ✅ Implementado |
 | v1.3.1 | Tool Fallback | 🧪 Em validação |
-| v1.4 | TAL Validator | ⏳ Próximo passo |
-| v1.5 | Knowledge & RAG | ○ Planejado |
-| v1.6 | Model Benchmark | ○ Planejado |
-| v1.7 | QLoRA Fine-tuning | ○ Planejado |
+| v1.4 | Modular Core / Providers | 🧪 Em desenvolvimento |
+| v1.5 | Personality Engine | ○ Planejado |
+| v1.6 | Knowledge & RAG | ○ Planejado |
+| v1.7 | TAL Validator | ○ Planejado |
+| v1.8 | Persistent Memory | ○ Planejado |
+| v1.9 | Benchmark & Evaluation | ○ Planejado |
 | v2.0 | TAL Studio | ○ Planejado |
+| v2.1 | Fine-tuning opcional | ○ Planejado |
 
 Ainda não foi realizado fine-tuning. A escolha definitiva do modelo dependerá de benchmarks comparáveis e da qualidade das explicações após a implementação dos mecanismos de validação.
 

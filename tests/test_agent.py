@@ -1,6 +1,7 @@
 import json
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+from tal.providers.llama_cpp import LocalLLM
 from tal.agent import run_agent
 from tal.llm import LLMError
 
@@ -16,7 +17,11 @@ def answer(content='Bispo branco.', finish='stop'):
 
 class TestAgent(unittest.TestCase):
     def setUp(self):
-        self.client = Mock(model='tal-base', temperature=0.2, max_tokens=512)
+        env = patch.dict('os.environ', {}, clear=True)
+        env.start()
+        self.addCleanup(env.stop)
+        self.client = LocalLLM()
+        self.client.request = Mock()
         self.tools = Mock()
         self.tools.run.return_value = {'peca': 'bispo (brancas)'}
         self.messages = [{'role': 'user', 'content': 'Qual peça está em c4?'}]

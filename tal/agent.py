@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 from .context import load_report, find_move, facts
-from .llm import LocalLLM, LLMError
+from .providers import create_provider, LLMError
 from .tool_specs import TOOLS
 
 SYSTEM = '''Você é TAL, treinador de xadrez em português brasileiro. Analise somente partidas finalizadas.
@@ -32,11 +32,7 @@ def run_agent(client, toolbox, messages, max_calls=4, trace=None, fallback=None)
     # one successful tool result before accepting an answer.
     for turn in range(max_calls + 1):
         choice_mode = 'none' if count >= max_calls or turn == max_calls else 'auto'
-        payload = {'model': client.model, 'messages': messages, 'tools': TOOLS,
-                   'tool_choice': choice_mode, 'temperature': client.temperature,
-                   'max_tokens': client.max_tokens, 'stream': False,
-                   'chat_template_kwargs': {'enable_thinking': False}}
-        data = client.request('POST', '/chat/completions', json=payload)
+        data = client.chat(messages, tools=TOOLS, tool_choice=choice_mode)
         try:
             choice = data['choices'][0]
             msg = choice['message']
@@ -119,7 +115,7 @@ def main(argv=None):
             raise ValueError('Pergunta deve ter entre 1 e 500 caracteres.')
         _, report = load_report(args.report)
         row = find_move(report, args.move, args.color)
-        client = LocalLLM()
+        client = create_provider()
         messages = [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': 'Dados do lance:\n' + compact_context(report, row) + '\nPergunta: ' + args.question}]
         def trace(event):
             print('[TOOL]', json.dumps(event, ensure_ascii=False), flush=True)

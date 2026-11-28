@@ -85,9 +85,9 @@ def main(argv=None):
         if args.command == 'explain':
             from .coach import show_answer
             from .context import load_report, find_move
-            from .llm import LocalLLM
+            from .providers import create_provider
             _, report = load_report(args.report)
-            show_answer(LocalLLM(), report, 'Explique este lance e a melhor alternativa.', find_move(report, args.move, args.color))
+            show_answer(create_provider(), report, 'Explique este lance e a melhor alternativa.', find_move(report, args.move, args.color))
             return 0
         if args.command == 'doctor':
             failed = False
@@ -116,8 +116,8 @@ def main(argv=None):
                     print(f'[ERRO] Stockfish: {exc}', file=sys.stderr)
             if args.only in ('llm', 'all'):
                 try:
-                    from .llm import LocalLLM
-                    print(f'[OK] LLM: {LocalLLM().doctor()}')
+                    from .providers import create_provider
+                    print(f'[OK] LLM: {create_provider().doctor()}')
                 except (ValueError, RuntimeError) as exc:
                     failed = True
                     print(f'[ERRO] LLM: {exc}', file=sys.stderr)

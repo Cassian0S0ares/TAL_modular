@@ -1,6 +1,6 @@
 from pathlib import Path
 from .context import context, critical_moves, find_move, load_report
-from .llm import LocalLLM
+from .providers import create_provider
 
 PROMPT = Path(__file__).parent / 'prompts' / 'coach.txt'
 
@@ -31,7 +31,7 @@ def choose(report, value):
 
 def run_chat(path=None):
     path, report = load_report(path)
-    client = LocalLLM()
+    client = create_provider()
     client.doctor()
     print(f'TAL Coach | {path.name}\n/lance 13 pretas | /criticos | /geral | /sair')
     print('Cada pergunta é independente. Selecione um lance para fixar o contexto.')

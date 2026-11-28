@@ -1,6 +1,7 @@
 from pathlib import Path
 from .context import context, critical_moves, find_move, load_report
 from .providers import create_provider
+from .personality import build_system_prompt
 
 PROMPT = Path(__file__).parent / 'prompts' / 'coach.txt'
 
@@ -8,7 +9,7 @@ PROMPT = Path(__file__).parent / 'prompts' / 'coach.txt'
 def ask(client, report, question, selected=None):
     if not question.strip() or len(question) > 500:
         raise ValueError('Pergunta deve ter entre 1 e 500 caracteres.')
-    messages = [{'role': 'system', 'content': PROMPT.read_text(encoding='utf-8')},
+    messages = [{'role': 'system', 'content': build_system_prompt(PROMPT.read_text(encoding='utf-8'), question)},
                 {'role': 'user', 'content': 'Dados do relatório pós-partida:\n' + context(report, selected) + '\nPergunta: ' + question}]
     return client.complete(messages)
 

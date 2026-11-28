@@ -8,7 +8,7 @@
 
 Um treinador de xadrez com inteligência artificial local, que une a capacidade de cálculo do Stockfish à interpretação de linguagem natural e à investigação de posições reais.
 
-[![Version](https://img.shields.io/badge/version-1.4--dev-739552?style=for-the-badge)](#roadmap)
+[![Version](https://img.shields.io/badge/version-1.5--dev-739552?style=for-the-badge)](#roadmap)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Stockfish](https://img.shields.io/badge/Stockfish-UCI-739552?style=for-the-badge)](https://stockfishchess.org/)
 [![Local AI](https://img.shields.io/badge/AI-local-292929?style=for-the-badge)](https://github.com/ggml-org/llama.cpp)
@@ -35,7 +35,7 @@ A proposta é ir além de mostrar a melhor jogada: ajudar o jogador a entender *
 | Avaliações, variantes e classificação dos lances | Reconstrução de posições por FEN | Verificação de legalidade com Python Chess |
 | Relatórios JSON para revisão e experimentos | Oito ferramentas de investigação | Contingência quando o modelo não consulta ferramentas |
 
-**Estado atual:** v1.4 em desenvolvimento, com adaptadores iniciais para llama.cpp e APIs compatíveis com Chat Completions. Veja [Provider System](docs/TAL-v1.4-PROVIDERS.md). A base v1.3.1 continua experimental. A execução das ferramentas foi demonstrada com um LLM e Stockfish locais. A contingência está implementada, mas ainda requer validação de ponta a ponta. O TAL ainda não verifica semanticamente todas as afirmações da resposta final.
+**Estado atual:** v1.5 em desenvolvimento — [Personality Engine](docs/TAL-v1.5-PERSONALITY.md) com identidade versionada e busca lexical de exemplos. A v1.4 foi validada com 40 testes locais e integração real com OpenRouter (incluindo tool calling estrito). Ainda há limitações de geração. A v1.4 começou, com adaptadores iniciais para llama.cpp e APIs compatíveis com Chat Completions. Veja [Provider System](docs/TAL-v1.4-PROVIDERS.md). A base v1.3.1 continua experimental. A execução das ferramentas foi demonstrada com um LLM e Stockfish locais. A contingência está implementada, mas ainda requer validação de ponta a ponta. O TAL ainda não verifica semanticamente todas as afirmações da resposta final.
 
 ## Arquitetura
 
@@ -319,8 +319,8 @@ O Vision reconstrói posições a partir de FEN; o histórico de repetição nã
 | v1.2 | TAL Vision | ✅ Implementado |
 | v1.3 | Tool Calling | ✅ Implementado |
 | v1.3.1 | Tool Fallback | 🧪 Em validação |
-| v1.4 | Modular Core / Providers | 🧪 Em desenvolvimento |
-| v1.5 | Personality Engine | ○ Planejado |
+| v1.4 | Modular Core / Providers | ✅ Integração inicial validada |
+| v1.5 | Personality Engine | 🧪 Primeiro incremento |
 | v1.6 | Knowledge & RAG | ○ Planejado |
 | v1.7 | TAL Validator | ○ Planejado |
 | v1.8 | Persistent Memory | ○ Planejado |

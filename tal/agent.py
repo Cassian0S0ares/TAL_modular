@@ -4,6 +4,7 @@ import json
 import sys
 from .context import load_report, find_move, facts
 from .providers import create_provider, LLMError
+from .personality import build_system_prompt
 from .tool_specs import TOOLS
 
 SYSTEM = '''Você é TAL, treinador de xadrez em português brasileiro. Analise somente partidas finalizadas.
@@ -116,7 +117,7 @@ def main(argv=None):
         _, report = load_report(args.report)
         row = find_move(report, args.move, args.color)
         client = create_provider()
-        messages = [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': 'Dados do lance:\n' + compact_context(report, row) + '\nPergunta: ' + args.question}]
+        messages = [{'role': 'system', 'content': build_system_prompt(SYSTEM, args.question)}, {'role': 'user', 'content': 'Dados do lance:\n' + compact_context(report, row) + '\nPergunta: ' + args.question}]
         def trace(event):
             print('[TOOL]', json.dumps(event, ensure_ascii=False), flush=True)
         from .tools import ChessTools

@@ -27,7 +27,7 @@ def demo_row():
 class TestTactics(unittest.TestCase):
     def test_unique_mate_not_unique_legal_move(self):
         result = position_tactics(fool())
-        self.assertEqual(result['total_lances_legais'], 29)
+        self.assertEqual(result['total_lances_legais'], 30)
         self.assertEqual(result['lances_de_mate_em_um'], ['Qh4#'])
         self.assertFalse(result['mate'])
 
@@ -84,7 +84,7 @@ class TestTactics(unittest.TestCase):
         def engine():
             self.fail('Tactical analyzer must not open Stockfish')
         with ChessTools(demo_row(), engine_factory=engine) as tools:
-            self.assertEqual(tools.run('get_tactics', {})['total_lances_legais'], 29)
+            self.assertEqual(tools.run('get_tactics', {})['total_lances_legais'], 30)
             self.assertTrue(tools.run('get_tactics', {'position': 'after'})['mate'])
             self.assertTrue(tools.run('get_tactics', {'line': ['Qh4#']})['mate'])
-            self.assertEqual(tools.run('get_tactics', {})['total_lances_legais'], 29)
+            self.assertEqual(tools.run('get_tactics', {})['total_lances_legais'], 30)

@@ -6,7 +6,7 @@ O campo vision.tatica passa a acompanhar o lance real antes/depois. A nona ferra
 
 ## Caso de regressão
 
-Partida fictícia 1. f3 e5 2. g4 Qh4#. Antes de Qh4#: 29 lances legais, um mate em um. Depois: zero lances legais, rei e1 em xeque pela dama h4 pela diagonal h4–g3–f2–e1; d1, f1, d2, e2 ocupadas por peças brancas, f2 sem lance legal do rei.
+Partida fictícia 1. f3 e5 2. g4 Qh4#. Antes de Qh4#: 30 lances legais, um mate em um. Depois: zero lances legais, rei e1 em xeque pela dama h4 pela diagonal h4–g3–f2–e1; d1, f1, d2, e2 ocupadas por peças brancas, f2 sem lance legal do rei.
 
 ```bat
 python -m unittest discover -s tests -v

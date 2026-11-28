@@ -6,6 +6,7 @@ from .context import load_report, find_move, facts, side_summary
 from .providers import create_provider, LLMError
 from .personality import build_system_prompt
 from .tool_specs import TOOLS
+from .validator import evidence_for, protocol, verified_answer
 
 SYSTEM = '''Você é TAL, treinador de xadrez em português brasileiro. Analise somente partidas finalizadas.
 Consulte ferramentas antes de concluir. position=before é antes do lance selecionado; after é depois. line representa lances SAN hipotéticos sucessivos e nunca altera a partida.
@@ -119,7 +120,9 @@ def main(argv=None):
         _, report = load_report(args.report)
         row = find_move(report, args.move, args.color)
         client = create_provider()
-        messages = [{'role': 'system', 'content': build_system_prompt(SYSTEM, args.question)}, {'role': 'user', 'content': 'Dados do lance:\n' + compact_context(report, row) + '\nPergunta: ' + args.question}]
+        evidence = evidence_for(report, row)
+        system = build_system_prompt(SYSTEM, args.question) + '\n\n' + protocol(evidence)
+        messages = [{'role': 'system', 'content': system}, {'role': 'user', 'content': 'Dados do lance:\n' + compact_context(report, row) + '\nPergunta: ' + args.question}]
         def trace(event):
             print('[TOOL]', json.dumps(event, ensure_ascii=False), flush=True)
         from .tools import ChessTools
@@ -132,9 +135,9 @@ def main(argv=None):
                 else:
                     fallback = ('analyze_position', {'position': 'after'})
             answer, finish, count = run_agent(client, toolbox, messages, args.max_calls, trace if args.trace else None, fallback=fallback)
+        answer, accepted = verified_answer(answer, finish, evidence)
+        print('[VALIDATOR] Afirmações aprovadas.' if accepted else '[VALIDATOR] Saída descartada; exibindo evidências locais.')
         print(f'TAL ({count} consultas): {answer}')
-        if finish == 'length':
-            print('[Aviso] Resposta atingiu limite de tokens; pode estar incompleta.')
         return 0
     except (ValueError, RuntimeError, OSError, KeyError) as exc:
         print(f'ERRO: {exc}', file=sys.stderr)

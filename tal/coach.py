@@ -2,24 +2,34 @@ from pathlib import Path
 from .context import context, critical_moves, find_move, load_report
 from .providers import create_provider
 from .personality import build_system_prompt
+from .validator import evidence_for, protocol, verified_answer
 
 PROMPT = Path(__file__).parent / 'prompts' / 'coach.txt'
 
 
-def ask(client, report, question, selected=None):
+def ask(client, report, question, selected=None, *, evidence=None):
     if not question.strip() or len(question) > 500:
         raise ValueError('Pergunta deve ter entre 1 e 500 caracteres.')
-    messages = [{'role': 'system', 'content': build_system_prompt(PROMPT.read_text(encoding='utf-8'), question)},
+    system = build_system_prompt(PROMPT.read_text(encoding='utf-8'), question)
+    if evidence is not None:
+        system += '\n\n' + protocol(evidence)
+    messages = [{'role': 'system', 'content': system},
                 {'role': 'user', 'content': 'Dados do relatório pós-partida:\n' + context(report, selected) + '\nPergunta: ' + question}]
     return client.complete(messages)
 
 
 def show_answer(client, report, question, selected=None):
     print('TAL está analisando...', flush=True)
-    answer, finish = ask(client, report, question, selected)
+    evidence = evidence_for(report, selected) if selected is not None else None
+    answer, finish = ask(client, report, question, selected, evidence=evidence)
+    if evidence is not None:
+        answer, accepted = verified_answer(answer, finish, evidence)
+        print('[VALIDATOR] Afirmações aprovadas.' if accepted else '[VALIDATOR] Saída descartada; exibindo evidências locais.')
+    else:
+        print('[Aviso] Resumo geral em linguagem livre; não validado pelo Validator.')
+        if finish == 'length':
+            print('[Aviso] Resposta atingiu o limite de tokens.')
     print('\nTAL:', answer)
-    if finish == 'length':
-        print('[Aviso] Resposta atingiu o limite de tokens.')
 
 
 def choose(report, value):

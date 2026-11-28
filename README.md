@@ -8,7 +8,7 @@
 
 Um treinador de xadrez com inteligência artificial local, que une a capacidade de cálculo do Stockfish à interpretação de linguagem natural e à investigação de posições reais.
 
-[![Version](https://img.shields.io/badge/version-1.5.2--dev-739552?style=for-the-badge)](#roadmap)
+[![Version](https://img.shields.io/badge/version-1.5.3--dev-739552?style=for-the-badge)](#roadmap)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Stockfish](https://img.shields.io/badge/Stockfish-UCI-739552?style=for-the-badge)](https://stockfishchess.org/)
 [![Local AI](https://img.shields.io/badge/AI-local-292929?style=for-the-badge)](https://github.com/ggml-org/llama.cpp)
@@ -37,7 +37,7 @@ A proposta é ir além de mostrar a melhor jogada: ajudar o jogador a entender *
 
 **Estado atual:** v1.5 em desenvolvimento — [Personality Engine](docs/TAL-v1.5-PERSONALITY.md) com identidade versionada e busca lexical de exemplos. A v1.4 foi validada com 40 testes locais e integração real com OpenRouter (incluindo tool calling estrito). Ainda há limitações de geração. A v1.4 começou, com adaptadores iniciais para llama.cpp e APIs compatíveis com Chat Completions. Veja [Provider System](docs/TAL-v1.4-PROVIDERS.md). A base v1.3.1 continua experimental. A execução das ferramentas foi demonstrada com um LLM e Stockfish locais. A contingência está implementada, mas ainda requer validação de ponta a ponta. O TAL ainda não verifica semanticamente todas as afirmações da resposta final.
 
-Veja também o [Tactical Analyzer v1.5.2](docs/TAL-v1.5.2-TACTICS.md). A validação factual é priorizada antes da expansão do RAG.
+Veja também o [Tactical Analyzer v1.5.2](docs/TAL-v1.5.2-TACTICS.md). A validação factual é priorizada antes da expansão do RAG. Veja [Validator v1.5.3](docs/TAL-v1.5.3-VALIDATOR.md).
 
 ## Arquitetura
 
@@ -74,7 +74,7 @@ flowchart TD
 | **TAL Tactical Analyzer** | Mate em um, cravadas absolutas, geometria e defesas legais | Em validação |
 | **TAL Tools** | Consultas dinâmicas ao tabuleiro e Stockfish | Experimental |
 | **TAL Orchestrator** | Ciclo de chamadas, limites e contingência | Experimental |
-| **TAL Validator** | Validação factual das respostas finais | Planejado |
+| **TAL Validator** | Contrato factual tipado e renderização local no lance selecionado | Em validação |
 | **TAL Knowledge** | Base de conhecimento e recuperação de teoria | Planejado |
 
 ### Ferramentas do agente
